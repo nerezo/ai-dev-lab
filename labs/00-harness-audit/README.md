@@ -1,5 +1,7 @@
 # Ders 0: Mevcut harness denetimi
 
+Ders metni: [course/modules/00-harness-audit/lesson.md](../../course/modules/00-harness-audit/lesson.md)
+
 Amaç: Claude Code'u nasıl yapılandırdığını görünür kılmak ve iyileştirme listesini çıkarmak.
 
 ## Toplanacaklar
