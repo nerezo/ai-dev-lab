@@ -56,13 +56,13 @@ Settings are layered: user level (`~/.claude/`), project level (`.claude/` in th
 ## Verify
 
 - The "current state" column is filled in for all five layers.
-- From `/context`, you know how much of the context window is used before you type anything.
+- From `/context`, you know how much of the context window is used before you type anything, and which part of it you control (memory files, skills, MCP) versus what is fixed (system prompt, built-in tools).
 - You have at least three concrete action items.
 
 ## Common mistakes
 
 - Mixing up project-level and user-level settings: `/permissions` shows where each rule comes from.
-- Keeping many MCP servers enabled all the time: each one spends context on its tool definitions.
+- Assuming MCP servers are expensive in context. Recent Claude Code versions load MCP tool definitions on demand: in one audit, 108 tools cost 711 tokens. Check `/context` before pruning for context reasons; the stronger reason to prune is security (see below).
 - Pasting tokens or keys into audit notes.
 - Committing your personal audit to a shared repo. User-level settings often name your employer, internal hosts and repos; keep your filled-in assessment in a git-ignored `notes/` folder.
 - Treating every connected app as harmless. A coding session that can read your mail or drive and also read untrusted web or repo content is a prompt-injection path; enable only what the task needs.
