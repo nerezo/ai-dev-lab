@@ -10,7 +10,7 @@ outcomes:
   - Assess your own setup for gaps, risks and context waste
   - Produce a prioritized improvement list for the following modules
 tested_with:
-  claude_code: "to be verified"
+  claude_code: "2.1.228"
   java: "21"
 lab: labs/00-harness-audit
 status: draft
@@ -64,6 +64,8 @@ Settings are layered: user level (`~/.claude/`), project level (`.claude/` in th
 - Mixing up project-level and user-level settings: `/permissions` shows where each rule comes from.
 - Keeping many MCP servers enabled all the time: each one spends context on its tool definitions.
 - Pasting tokens or keys into audit notes.
+- Committing your personal audit to a shared repo. User-level settings often name your employer, internal hosts and repos; keep your filled-in assessment in a git-ignored `notes/` folder.
+- Treating every connected app as harmless. A coding session that can read your mail or drive and also read untrusted web or repo content is a prompt-injection path; enable only what the task needs.
 
 ## Summary
 
