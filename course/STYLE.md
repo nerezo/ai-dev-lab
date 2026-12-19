@@ -1,24 +1,24 @@
-# Yazım kuralları
+# Style guide
 
-Her ders aynı iskeleti ve aynı sesi kullanır; böylece kurs tek elden çıkmış gibi okunur ve yayına taşırken düzeltme gerekmez.
+Every lesson uses the same skeleton and the same voice, so the course reads as one piece and needs no rework before publishing.
 
-## Ses ve dil
+## Voice and language
 
-- Dil Türkçe. Sen diye hitap edilir, kısa ve doğrudan cümleler.
-- Yerleşik İngilizce terimler çevrilmez (hook, skill, harness, context window, prompt). İlk geçtiği yerde [sözlüğe](glossary.md) bağlanır.
-- Sıfat yerine somut bilgi: sayı, komut, dosya yolu, çıktı.
-- Dersin içinde bu repoya ya da kişisel bilgiye özel ayrıntı olmaz; okuyucu kendi makinesinde aynısını yapabilmelidir.
+- English, second person ("you"), short and direct sentences.
+- Introduce each term of art with a link to the [glossary](glossary.md) the first time it appears.
+- Prefer specifics to adjectives: numbers, commands, file paths, output.
+- No details specific to this repo's author or personal setup; a reader must be able to reproduce everything on their own machine.
 
-## Ders iskeleti
+## Lesson skeleton
 
-`_template/lesson.md` dosyasındaki başlıklar sırasıyla kullanılır. Başlık eklenebilir, çıkarılmaz.
+Use the headings in `_template/lesson.md`, in order. You may add headings; do not remove them.
 
-## Kod ve komutlar
+## Code and commands
 
-- Her komut kopyalanıp çalıştırılabilir olmalı; çıktı örneği varsa ayrı blokta verilir.
-- Java örnekleri Java 21, testler JUnit 5.
-- Gizli değerler `<TOKEN>` gibi yer tutucularla yazılır.
+- Every command must be copy-pasteable and runnable; sample output goes in a separate block.
+- Java examples target Java 21; tests use JUnit 5.
+- Write secrets as placeholders such as `<TOKEN>`.
 
-## Sürüm notu
+## Version note
 
-Araçlar hızlı değişiyor. Her dersin ön bilgisinde `tested_with` alanı, dersin doğrulandığı araç sürümlerini verir. Bakımda ilk kontrol edilen alan budur.
+Tools change fast. The `tested_with` field in each lesson's front matter lists the tool versions the lesson was verified against. It is the first thing to check during maintenance.

@@ -1,24 +1,24 @@
 # ai-dev-lab
 
-AI destekli yazılım geliştirme ve harness engineering eğitiminin lab reposu.
-Müfredat: https://claude.ai/artifact/9wWGQcCKMjmDfHDuzKsmda
+Lab repository for a course on AI-assisted software development and harness engineering.
 
-## Yapı
+## Layout
 
-| Klasör | İçerik |
+| Folder | Contents |
 | --- | --- |
-| `labs/NN-*` | Her modülün lab çalışması (Java 21 / Maven modülleri) |
-| `.claude/` | Projenin harness'ı: ayarlar, hook'lar, skill'ler, alt ajanlar (modül modül büyür) |
-| `docs/adr/` | Mimari karar kayıtları (Modül 8) |
-| `CLAUDE.md` | Ajan için proje talimatları (Modül 2'de yeniden tasarlanacak) |
+| `course/` | Publishable lesson write-ups, style guide, glossary, lesson template |
+| `labs/NN-*` | Hands-on lab for each module (Java 21 / Maven modules) |
+| `.claude/` | The project's own harness: settings, hooks, skills, subagents (grows module by module) |
+| `docs/adr/` | Architecture decision records (Module 8) |
+| `CLAUDE.md` | Project instructions for the agent (redesigned in Module 2) |
 
-## Gereksinimler
+## Requirements
 
 - Java 21, Maven 3.9+
 - Claude Code CLI
-- Docker (sandbox lab'ları için)
+- Docker (for sandbox labs)
 
-## Derleme
+## Build
 
 ```
 mvn -q verify

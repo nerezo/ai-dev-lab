@@ -16,7 +16,7 @@
   </properties>
 
   <modules>
-    <!-- Lab modülleri buraya eklenir, ör. <module>labs/01-cli</module> -->
+    <!-- Lab modules go here, e.g. <module>labs/01-cli</module> -->
   </modules>
 
   <dependencyManagement>

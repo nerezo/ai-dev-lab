@@ -1,55 +1,55 @@
 ---
 id: NN
-slug: kisa-isim
-title: Dersin başlığı
+slug: short-name
+title: Lesson title
 module: NN
 duration_min: 60
 prerequisites: [ ]
 outcomes:
-  - Dersin sonunda okuyucunun yapabileceği somut şey 1
-  - Somut şey 2
+  - Concrete thing the reader can do after the lesson
+  - Another concrete thing
 tested_with:
   claude_code: "x.y.z"
   java: "21"
-lab: labs/NN-kisa-isim
+lab: labs/NN-short-name
 status: draft   # draft | review | ready
 ---
 
-# Ders NN: Başlık
+# Lesson NN: Title
 
-## Neden önemli
+## Why it matters
 
-İki-üç cümle: bu ders hangi gerçek sorunu çözüyor.
+Two or three sentences: which real problem this lesson solves.
 
-## Kavram
+## Concept
 
-Kısa anlatım. Gerekirse bir diyagram (`assets/` altında).
+Short explanation. Add a diagram under `assets/` if it helps.
 
 ## Lab
 
-Numaralı, kopyalanabilir adımlar.
+Numbered, copy-pasteable steps.
 
 1. ...
 2. ...
 
-## Doğrulama
+## Verify
 
-Okuyucunun işin doğru olduğunu nasıl anlayacağı: beklenen çıktı, geçen test.
+How the reader knows the work is right: expected output, a passing test.
 
-## Sık hatalar
+## Common mistakes
 
 - ...
 
-## Özet
+## Summary
 
-Üç madde.
+Three bullets.
 
-## Ödev
+## Homework
 
-Bir sonraki derse girdi olacak küçük bir görev.
+A small task that feeds the next lesson.
 
-## Kaynaklar
+## Resources
 
-- [Başlık](url)
+- [Title](url)
 
-<!-- Eğitmen notları: yayında görünmez. Canlı derste çıkan sorular, iyileştirme fikirleri. -->
+<!-- Instructor notes: not shown when published. Questions from live sessions, improvement ideas. -->

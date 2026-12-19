@@ -1,28 +1,28 @@
-# Ders 0: Mevcut harness denetimi
+# Lab 0: Harness audit
 
-Ders metni: [course/modules/00-harness-audit/lesson.md](../../course/modules/00-harness-audit/lesson.md)
+Lesson: [course/modules/00-harness-audit/lesson.md](../../course/modules/00-harness-audit/lesson.md)
 
-Amaç: Claude Code'u nasıl yapılandırdığını görünür kılmak ve iyileştirme listesini çıkarmak.
+Goal: make your current Claude Code setup visible and produce a prioritized list of improvements.
 
-## Toplanacaklar
+## Collect
 
 - [ ] `claude --version`
-- [ ] `~/.claude/settings.json` (gizli değerler silinmiş)
+- [ ] `~/.claude/settings.json` (secrets removed)
 - [ ] `~/.claude/CLAUDE.md`
-- [ ] `~/.claude/{agents,commands,skills,plugins}` içerikleri
+- [ ] Contents of `~/.claude/{agents,commands,skills,plugins}`
 - [ ] `claude mcp list`
-- [ ] Sık kullanılan bir Java projesinde `/context`, `/permissions`, `/hooks`, `/memory` çıktıları
+- [ ] Output of `/context`, `/permissions`, `/hooks`, `/memory` in a project you use often
 
-## Değerlendirme
+## Assessment
 
-| Katman | Şu an | Eksik | Riskli | Context israfı |
+| Layer | Current state | Missing | Risky | Context waste |
 | --- | --- | --- | --- | --- |
-| Talimatlar (CLAUDE.md) | | | | |
-| İzinler | | | | |
-| Hook'lar | | | | |
-| Skill / komut / alt ajan | | | | |
+| Instructions (CLAUDE.md) | | | | |
+| Permissions | | | | |
+| Hooks | | | | |
+| Skills / commands / subagents | | | | |
 | MCP | | | | |
 
-## Aksiyonlar
+## Actions
 
-(Değerlendirmeden sonra doldurulacak; Modül 2 ve 3'e girdi olur.)
+(Filled in after the assessment; feeds Modules 2 and 3.)
