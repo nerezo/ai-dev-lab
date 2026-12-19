@@ -15,6 +15,8 @@ Goal: make your current Claude Code setup visible and produce a prioritized list
 
 ## Assessment
 
+Copy this table to `notes/00-harness-audit.md` (git-ignored) and fill it in there.
+
 | Layer | Current state | Missing | Risky | Context waste |
 | --- | --- | --- | --- | --- |
 | Instructions (CLAUDE.md) | | | | |
