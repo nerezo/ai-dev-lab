@@ -13,7 +13,7 @@ tested_with:
   claude_code: "2.1.228"
   java: "21"
 lab: labs/00-harness-audit
-status: draft
+status: review
 ---
 
 # Lesson 0: Audit your current harness
@@ -32,6 +32,8 @@ A coding agent's harness answers four questions:
 | What can it do? | Tools | Built-in tools, MCP servers, skills, subagents |
 | What can't it do? | Boundaries | Permission rules (allow/deny), permission modes, sandbox |
 | How does it notice mistakes? | Feedback | Hooks, tests, linters, CI |
+
+`/hooks` lists the lifecycle events you can attach a hook to (about 30 in version 2.1.228, from `PreToolUse` and `PostToolUse` to `SessionStart`, `Stop` and `PreCompact`). An empty configuration is the usual starting point; Module 3 fills it.
 
 Settings are layered: user level (`~/.claude/`), project level (`.claude/` in the repo, shared with the team) and local level (`.claude/settings.local.json`, not shared). The more specific level overrides the more general one. During the audit, note which level each setting comes from.
 
@@ -62,6 +64,9 @@ Settings are layered: user level (`~/.claude/`), project level (`.claude/` in th
 ## Common mistakes
 
 - Mixing up project-level and user-level settings: `/permissions` shows where each rule comes from.
+- Reading `/skills` and `/context` as contradictory. `/skills` lists skills you installed; `/context` also counts skills bundled with Claude Code. "No skills found" next to "16 skills · 2.3k tokens" is normal.
+- Ignoring allow rules you did not write. Desktop integrations such as computer use can add allow rules (clicking, typing, reading the clipboard) that then apply in every terminal session. Select a rule in `/permissions` to see which settings file it comes from.
+- Forgetting auto-memory. When `/memory` shows "Auto-memory: on", Claude writes its own notes between sessions. Open the folder and read them: they are part of your harness, and nobody reviewed them.
 - Assuming MCP servers are expensive in context. Recent Claude Code versions load MCP tool definitions on demand: in one audit, 108 tools cost 711 tokens. Check `/context` before pruning for context reasons; the stronger reason to prune is security (see below).
 - Pasting tokens or keys into audit notes.
 - Committing your personal audit to a shared repo. User-level settings often name your employer, internal hosts and repos; keep your filled-in assessment in a git-ignored `notes/` folder.
