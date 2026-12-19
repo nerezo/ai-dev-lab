@@ -1,0 +1,41 @@
+# AI-Assisted Software Development and Harness Engineering
+
+A hands-on course for experienced developers on configuring, using and maintaining AI coding agents.
+Primary tool: Claude Code. Lab language: Java 21 + Maven.
+
+> Status: draft. Lessons are written here as they are taught, then prepared for publication.
+
+## Who it is for
+
+- Developers with years of experience who already use AI assistants daily and want to design the system around them deliberately.
+- The course does not teach coding. It teaches the system around the model: instructions, permissions, hooks, skills, MCP, evals.
+
+## Syllabus
+
+| # | Module | Lesson | Lab |
+| --- | --- | --- | --- |
+| 0 | Harness audit (foundations and setup) | [modules/00-harness-audit](modules/00-harness-audit/lesson.md) | [labs/00-harness-audit](../labs/00-harness-audit) |
+| 1 | Daily work with Claude Code | – | – |
+| 2 | Context engineering | – | – |
+| 3 | Harness I: permissions and hooks | – | – |
+| 4 | Harness II: skills, commands and subagents | – | – |
+| 5 | Harness III: MCP | – | – |
+| 6 | Building your own agent | – | – |
+| 7 | AI software development workflows | – | – |
+| 8 | System design with AI | – | – |
+| 9 | Evals, observability and maintenance | – | – |
+| – | Capstone project | – | – |
+
+## Folder layout
+
+```
+course/
+  README.md            This file: course overview and table of contents
+  STYLE.md             Writing rules every lesson follows
+  glossary.md          Glossary of terms
+  _template/lesson.md  Template for new lessons
+  modules/NN-slug/
+    lesson.md          Lesson text
+    assets/            Images, diagrams
+labs/NN-slug/          Lesson code (Maven module)
+```
