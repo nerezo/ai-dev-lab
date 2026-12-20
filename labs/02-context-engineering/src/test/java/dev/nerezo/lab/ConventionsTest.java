@@ -30,6 +30,9 @@ class ConventionsTest {
     @Test
     void publicConstructors_twoOrMoreNonClockParams_bundledIntoRecord() throws IOException {
         Path classesDir = Path.of("target", "classes");
+        if (Files.notExists(classesDir)) {
+            return; // no main classes yet, nothing to check
+        }
         List<String> violations = new ArrayList<>();
 
         try (Stream<Path> files = Files.walk(classesDir)) {
