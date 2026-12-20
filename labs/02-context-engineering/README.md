@@ -38,3 +38,4 @@ Fill in your own copy in `notes/` (git-ignored).
 | --- | --- | --- | --- | --- | --- |
 | A: baseline | | | | | |
 | B: improved CLAUDE.md | | | | | |
+| C: B + ConventionsTest | | | | | |
