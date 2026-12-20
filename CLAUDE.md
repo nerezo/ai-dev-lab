@@ -15,4 +15,18 @@ This repo is the source of a course that will be published.
 - Follow `course/STYLE.md` when writing lessons; add new terms to `course/glossary.md`.
 - When a lesson is added, update the syllabus table in `course/README.md`.
 
+## Code conventions
+
+- Packages are `dev.nerezo.lab.<domain>`, where `<domain>` is a short noun for the concept: `ratelimit`, `billing` (not `ratelimiter`, `billingservice`).
+- Inject a `java.time.Clock` through the constructor whenever code needs the time. Never call `System.currentTimeMillis()`, `System.nanoTime()` or `Instant.now()` without a clock. Tests use `Clock.fixed(...)` or a small mutable test clock.
+- Configuration and value objects are `record`s that validate their arguments in the compact constructor.
+- Do not add dependencies. Tests use plain JUnit 5 assertions (`org.junit.jupiter.api.Assertions`): no AssertJ, Hamcrest or Mockito.
+- Name test methods `method_condition_expected`, e.g. `tryAcquire_bucketEmpty_returnsFalse`, `constructor_negativeCapacity_throws`.
+- Every public type and public method has Javadoc. A class used from several threads must be thread-safe and say how in its class Javadoc.
+
+## Workflow
+
+- Before you report a task as done, run `mvn -q verify` and make sure it passes.
+- Keep your changes inside the module you were asked to work on.
+
 <!-- Intentionally short. We will measure and improve it in Module 2 (context engineering). -->
