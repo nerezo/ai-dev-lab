@@ -16,7 +16,8 @@
   </properties>
 
   <modules>
-    <!-- Lab modules go here, e.g. <module>labs/01-cli</module> -->
+    <!-- Lab modules go here -->
+    <module>labs/02-context-engineering</module>
   </modules>
 
   <dependencyManagement>
