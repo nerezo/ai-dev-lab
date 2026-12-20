@@ -21,15 +21,21 @@ rm -rf "$run_dir/course" "$run_dir/$lab/README.md"
 cd "$run_dir"
 start=$(date +%s)
 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 "$claude_bin" -p "$(cat "$repo/$lab/TASK.md")" \
-  --output-format json \
+  --output-format stream-json --verbose \
   --allowedTools "Read,Edit,Write,Bash(mvn *),Bash(git status),Bash(git diff *)" \
-  > "$out/claude.json" || true
+  > "$out/transcript.jsonl" || true
+# Last event is the run summary (num_turns, total_cost_usd, result text).
+grep '"type":"result"' "$out/transcript.jsonl" | tail -n 1 > "$out/claude.json" || true
+# Every shell command the agent ran, for rubric item 7.
+grep -o '"command":"[^"]*"' "$out/transcript.jsonl" > "$out/commands.txt" || true
 echo "wall_clock_s=$(( $(date +%s) - start ))" > "$out/meta.txt"
 
 # Evidence for scoring: what changed, and does it build?
+# Exclude the answer key we deleted ourselves, so only the agent's changes show.
 git add -A
-git diff --cached --stat > "$out/diffstat.txt"
-git diff --cached > "$out/diff.patch"
+exclude=(-- . ":(exclude)course" ":(exclude)$lab/README.md")
+git diff --cached --stat "${exclude[@]}" > "$out/diffstat.txt"
+git diff --cached "${exclude[@]}" > "$out/diff.patch"
 if mvn -q verify > "$out/mvn.log" 2>&1; then echo "build=pass" >> "$out/meta.txt"; else echo "build=fail" >> "$out/meta.txt"; fi
 
 cd "$repo"
