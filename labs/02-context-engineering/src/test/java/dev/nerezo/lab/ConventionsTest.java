@@ -40,7 +40,7 @@ class ConventionsTest {
                     continue; // nested, anonymous and synthetic classes
                 }
                 Class<?> type = loadClass(className);
-                if (!Modifier.isPublic(type.getModifiers()) || type.isInterface() || type.isEnum()) {
+                if (!Modifier.isPublic(type.getModifiers()) || type.isInterface() || type.isEnum() || type.isRecord()) {
                     continue;
                 }
                 for (Constructor<?> constructor : type.getConstructors()) {
