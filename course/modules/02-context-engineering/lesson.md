@@ -143,6 +143,7 @@ What the runs showed:
 
 ## Common mistakes
 
+- Letting personal instructions into a measurement. `~/.claude/CLAUDE.md` loads in every session, headless runs included. A personal rule such as "confirm before non-trivial work" can make a headless run stop and wait for an answer that never comes. `run-experiment.sh` excludes your personal instructions with `claudeMdExcludes`; the example runs B and C in this lesson were recorded before that fix, with the author's personal preferences loaded.
 - Copying the rubric into `CLAUDE.md` word for word. It works for this task and teaches nothing about writing instructions for tasks you have not seen yet.
 - Changing two things between runs (instructions and model, or instructions and prompt). Change one thing.
 - Forgetting to commit before run B. The worktree is created from `HEAD`.
