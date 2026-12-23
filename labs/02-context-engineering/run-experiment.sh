@@ -3,6 +3,9 @@
 # Usage: labs/02-context-engineering/run-experiment.sh <label>
 # Output: notes/02-context-engineering/<label>/ (git-ignored)
 # The run uses the COMMITTED state (HEAD): commit your CLAUDE.md changes first.
+# Your personal instructions (~/.claude/CLAUDE.md and ~/.claude/rules/) are
+# excluded, so only the repository's harness is measured. Project CLAUDE.md,
+# project settings and project hooks still load.
 set -euo pipefail
 
 label="${1:?usage: run-experiment.sh <label>}"
@@ -11,6 +14,8 @@ lab="labs/02-context-engineering"
 run_dir="$(dirname "$repo")/$(basename "$repo")-run-$label"
 out="$repo/notes/02-context-engineering/$label"
 claude_bin="${CLAUDE_BIN:-claude}"
+user_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+isolate="{\"claudeMdExcludes\":[\"$user_dir/CLAUDE.md\",\"$user_dir/rules/**\"]}"
 
 mkdir -p "$out"
 git -C "$repo" worktree add --detach "$run_dir" HEAD >/dev/null
@@ -21,6 +26,7 @@ rm -rf "$run_dir/course" "$run_dir/$lab/README.md"
 cd "$run_dir"
 start=$(date +%s)
 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 "$claude_bin" -p "$(cat "$repo/$lab/TASK.md")" \
+  --settings "$isolate" \
   --output-format stream-json --verbose \
   --allowedTools "Read,Edit,Write,Bash(mvn *),Bash(git status),Bash(git diff *)" \
   > "$out/transcript.jsonl" || true
@@ -36,6 +42,7 @@ git add -A
 exclude=(-- . ":(exclude)course" ":(exclude)$lab/README.md")
 git diff --cached --stat "${exclude[@]}" > "$out/diffstat.txt"
 git diff --cached "${exclude[@]}" > "$out/diff.patch"
+echo "changed_files=$(git diff --cached --name-only "${exclude[@]}" | wc -l | tr -d ' ')" >> "$out/meta.txt"
 if mvn -q verify > "$out/mvn.log" 2>&1; then echo "build=pass" >> "$out/meta.txt"; else echo "build=fail" >> "$out/meta.txt"; fi
 
 cd "$repo"
