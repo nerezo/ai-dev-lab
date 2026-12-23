@@ -10,8 +10,22 @@
       "Read(./.env)",
       "Read(./.env.*)",
       "Bash(git push --force *)",
-      "Edit(labs/**/ConventionsTest.java)",
-      "Write(labs/**/ConventionsTest.java)"
+      "Edit(/labs/**/ConventionsTest.java)",
+      "Write(/labs/**/ConventionsTest.java)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-java.sh",
+            "timeout": 120
+          }
+        ]
+      }
     ]
   }
 }
