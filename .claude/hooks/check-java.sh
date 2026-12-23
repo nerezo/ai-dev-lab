@@ -4,7 +4,7 @@
 # Input:  hook event JSON on stdin (tool_name, tool_input.file_path, ...).
 # Output: exit 0 = all good (nothing shown to the agent)
 #         exit 2 = problems found; stderr is shown to the agent next to the tool result
-# Not registered by default: see labs/03-permissions-and-hooks/README.md.
+# Registered in .claude/settings.json; see labs/03-permissions-and-hooks/README.md.
 set -uo pipefail
 
 input="$(cat)"
