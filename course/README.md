@@ -17,7 +17,7 @@ Primary tool: Claude Code. Lab language: Java 21 + Maven.
 | 0 | Harness audit (foundations and setup) | [modules/00-harness-audit](modules/00-harness-audit/lesson.md) | [labs/00-harness-audit](../labs/00-harness-audit) |
 | 1 | Daily work with Claude Code | Folded into Lesson 0 | – |
 | 2 | Context engineering | [modules/02-context-engineering](modules/02-context-engineering/lesson.md) | [labs/02-context-engineering](../labs/02-context-engineering) |
-| 3 | Harness I: permissions and hooks | – | – |
+| 3 | Harness I: permissions and hooks | [modules/03-permissions-and-hooks](modules/03-permissions-and-hooks/lesson.md) | [labs/03-permissions-and-hooks](../labs/03-permissions-and-hooks) |
 | 4 | Harness II: skills, commands and subagents | – | – |
 | 5 | Harness III: MCP | – | – |
 | 6 | Building your own agent | – | – |

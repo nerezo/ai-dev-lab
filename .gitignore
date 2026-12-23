@@ -6,3 +6,4 @@ target/
 .env.*
 .claude/settings.local.json
 notes/
+labs/03-permissions-and-hooks/.last-stderr
