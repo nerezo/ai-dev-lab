@@ -11,7 +11,9 @@
       "Read(./.env.*)",
       "Bash(git push --force *)",
       "Edit(/labs/**/ConventionsTest.java)",
-      "Write(/labs/**/ConventionsTest.java)"
+      "Write(/labs/**/ConventionsTest.java)",
+      "Edit(/.claude/hooks/**)",
+      "Write(/.claude/hooks/**)"
     ]
   },
   "hooks": {
