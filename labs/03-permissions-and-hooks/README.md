@@ -47,3 +47,5 @@ Compare with run C (same instructions and test, no hook). In `transcript.jsonl`,
 | --- | --- | --- | --- | --- | --- |
 | C: CLAUDE.md + ConventionsTest | | | | | |
 | D: C + PostToolUse hook | | | | | |
+
+Score a run only if `meta.txt` shows `changed_files` above 0; an empty run usually means the agent stopped to ask a question.

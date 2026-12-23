@@ -14,7 +14,7 @@ tested_with:
   claude_code: "2.1.228"
   java: "21"
 lab: labs/03-permissions-and-hooks
-status: draft
+status: review
 ---
 
 # Lesson 3: Permissions and hooks
@@ -98,12 +98,27 @@ Follow `labs/03-permissions-and-hooks/README.md`:
 
 ## Common mistakes
 
+- A guard the agent can switch off. A bypass the agent can reach, such as a "skip" marker file the hook checks for, or a hook script the agent is allowed to edit, turns enforcement back into advice. Keep bypasses out of the agent's reach (an environment variable only you set, or none), and protect the hook files themselves, for example with `Edit(/.claude/hooks/**)` and `Write(/.claude/hooks/**)` deny rules.
+- Personal instructions in a measurement. A rule in `~/.claude/CLAUDE.md` such as "confirm before non-trivial work" makes a headless run stop at its plan. `run-experiment.sh` excludes your personal instructions; check `changed_files` in `meta.txt` before you score a run.
 - Expecting exit code 1 to block. Only exit code 2 blocks (or JSON that says so); any other non-zero code counts as a broken hook and the action goes ahead.
 - Printing the message to stdout on `PostToolUse`. With exit 2 the agent reads stderr.
 - Slow hooks on frequent events. A hook on every `Edit` that takes 30 seconds makes every edit take 30 seconds. Keep checks fast, filter early (this hook exits at once for non-Java files), or run them on `Stop`.
 - Not testing the hook. A hook that crashes looks like a hook that found nothing. Test it with sample input before you register it.
 - Unanchored path patterns in project settings. `labs/**` depends on the folder the session started in; `/labs/**` does not.
 - Trusting a deny rule to stop shell commands that reach the same file another way. Combine it with the sandbox when it matters.
+
+## Example results
+
+The first learner's runs of the Lab 2 task (Claude Code 2.1.228, one run each):
+
+| Run | Score | Turns | Cost | Time | First problem seen via |
+| --- | --- | --- | --- | --- | --- |
+| C: CLAUDE.md + ConventionsTest | 8/8 | 20 | $0.61 | 136 s | red `mvn verify` (a bug in the test itself) |
+| D: C + PostToolUse hook | 8/8 | 17 | $0.46 | 100 s | none: the hook ran on every write and stayed silent |
+
+The first attempt at run D wrote no code at all: the learner's personal `CLAUDE.md` asked for confirmation before non-trivial work, and a headless run has nobody to confirm. After the script was changed to exclude personal instructions, the rerun above scored 8/8.
+
+What to take from it: the hook changed nothing here because the agent got the conventions right on the first write. A guard like this is insurance; it costs about 3 seconds per Java write when all is well and pays off on the run where the agent gets something wrong. D was also cheaper than C for reasons unrelated to the hook (C spent turns fixing its guard; C still had personal preferences loaded), so read the turn and cost difference as noise, not as a hook effect.
 
 ## Summary
 
@@ -113,7 +128,14 @@ Follow `labs/03-permissions-and-hooks/README.md`:
 
 ## Homework
 
-Write a `Stop` hook that runs `mvn -q verify` and sends the agent back to work when the build is red. Before you register it, decide what should happen when the build is red for a reason the agent cannot fix, and how the hook avoids sending it back forever.
+Write `.claude/hooks/verify-on-stop.sh`, a `Stop` hook that runs `mvn -q verify` before the agent may finish.
+
+- Green build: exit 0, the agent stops.
+- Red build: print the tail of Maven's output to stderr and exit 2, so the agent goes back to work with the error in front of it.
+- A red build the agent cannot fix must not trap it. Claude Code's own cap (8 continuations in a row) resets whenever the agent calls a tool, and running `mvn` is a tool call, so keep your own counter per `session_id`. After 3 blocked stops, let the agent stop and tell the human with `{"systemMessage": "..."}` on stdout (on exit 0, stderr is not shown).
+- Retrying with backoff makes sense only for failures outside the code, such as a dependency download. A compile error does not get better by waiting.
+
+Test it without Claude: feed `{"session_id":"t1"}` on stdin with a green build (exit 0), then with a temporary file that does not compile (exit 2 three times, then the `systemMessage` and exit 0). Then register it under `Stop` in `.claude/settings.json` with a generous timeout (300 s) and watch it in a live session.
 
 ## Resources
 
