@@ -14,7 +14,7 @@ tested_with:
   claude_code: "2.1.228"
   java: "21"
 lab: labs/04-skills-and-subagents
-status: draft
+status: review
 ---
 
 # Lesson 4: Skills and subagents
@@ -52,6 +52,7 @@ A subagent is a Markdown file in `.claude/agents/` (or `~/.claude/agents/`) whos
 - **Fresh context:** it starts with its own system prompt, `CLAUDE.md` and the task Claude hands it. It does not see your conversation. It returns one result, and only that result enters your session. The noise of its work (files read, commands run) stays out of your context.
 - **Its own limits:** `tools` lists what it may use; anything left out is not available, enforced by Claude Code. `model`, `maxTurns`, `permissionMode` and `isolation: worktree` (its own copy of the repository) are also per subagent.
 - **When Claude uses it:** Claude delegates when your request matches the subagent's `description`, or when you name it ("use the convention-reviewer subagent to ...").
+- **When it appears:** Claude Code watches `.claude/agents/` for changes, but if the folder did not exist when the session started, a new agent file may not be picked up and Claude falls back to a general-purpose agent. Check with `/agents`; if yours is missing, start a new session.
 - **Built-in ones:** `Explore` (read-only search) and `Plan` start without `CLAUDE.md` to stay small; the general-purpose agent has every tool.
 
 ### Which one?
@@ -86,11 +87,22 @@ Follow `labs/04-skills-and-subagents/README.md`:
 
 ## Common mistakes
 
+- Expecting the reviewer to be stricter than the rules. A reviewer that checks against `CLAUDE.md` is only as precise as `CLAUDE.md`. "Configuration objects are records" let a constructor with two loose parameters pass, the same miss as run B in Lesson 2; the rule had to say "never as loose constructor parameters" before the reviewer flagged it.
+- Trusting a new subagent before `/agents` lists it. If it is not listed, your request runs on a general-purpose agent with every tool, which is exactly what the restricted subagent was meant to avoid.
+- Leaving empty folders to git. A scaffold that creates `src/main/java/...` with no file inside disappears on the next clone; put a `.gitkeep` in it.
 - A vague description. "Helps with labs" fires at the wrong times or never. Say what it does and when: "Scaffolds a new lab Maven module ... Use when adding a lab."
 - Copying the rules into the reviewer's prompt. Point it at `CLAUDE.md` instead; two copies drift apart.
 - Giving a reviewer write tools "just in case". A reviewer that can fix things will, and you lose the separation between finding and fixing.
 - Forgetting that a subagent does not see your conversation. Everything it needs must be in its prompt or in the task Claude hands it.
 - Steps that only make sense once. Skill text stays in context for the whole session; "now delete the file" can be followed again later.
+
+## Example results
+
+The first learner's run (Claude Code 2.1.228):
+
+- `/new-lab 99-demo`: all 10 checks passed on the first run.
+- `convention-reviewer` on the sample: the first run missed the loose-parameter constructor. After the config rule in `CLAUDE.md` was made explicit, it reported all five problems (seven lines, with Javadoc split per member) and edited nothing.
+- A session opened before `.claude/agents/` existed did not see the new subagent and delegated to a general-purpose agent instead.
 
 ## Summary
 
