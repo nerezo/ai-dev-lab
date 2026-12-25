@@ -6,6 +6,7 @@
 | Auto-memory | Notes Claude writes for itself between sessions, stored per project under `~/.claude/projects/<project>/memory/`. |
 | Context engineering | Choosing what text enters the agent's context, at which moment, so it has the facts it needs and little noise. |
 | Context window | The total amount of text (tokens) a model can see at once. |
+| Dynamic context injection | A `` !`command` `` line in a skill that Claude Code runs before Claude reads the skill, replacing the line with the command's output. |
 | Fitness function | A test that checks the structure of the code (naming, dependencies, design rules) rather than its behavior. |
 | Harness | Everything around the model: instructions, tools, permissions, hooks, subagents, evaluation. |
 | Headless mode | Running Claude Code non-interactively with `claude -p`, for scripts, CI and repeatable experiments. |
@@ -15,6 +16,6 @@
 | Permission mode | The baseline for tool calls that no permission rule covers: default, acceptEdits, plan, auto, dontAsk or bypassPermissions. |
 | Permission rule | An allow, ask or deny entry for a tool and pattern, such as `Bash(mvn *)` or `Read(./.env)`. Deny is checked first. |
 | Protected path | A path, such as the project's `.claude/` folder, whose writes Claude Code prompts for even when an allow rule matches. |
-| Skill | A packaged capability of instructions and files that the agent loads when it needs it. |
-| Subagent | An agent the main agent starts, with its own context, to carry out a subtask. |
+| Skill | A folder with a `SKILL.md` (frontmatter plus instructions) that Claude loads on demand: by `/name` or when a request matches its description. |
+| Subagent | A separate agent with its own system prompt, tools and empty context, defined in `.claude/agents/`, that returns only its result to the main session. |
 | Worktree | A second working copy of the same git repository, checked out in another folder (`git worktree add`). |

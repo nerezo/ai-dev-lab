@@ -18,7 +18,7 @@ Primary tool: Claude Code. Lab language: Java 21 + Maven.
 | 1 | Daily work with Claude Code | Folded into Lesson 0 | – |
 | 2 | Context engineering | [modules/02-context-engineering](modules/02-context-engineering/lesson.md) | [labs/02-context-engineering](../labs/02-context-engineering) |
 | 3 | Harness I: permissions and hooks | [modules/03-permissions-and-hooks](modules/03-permissions-and-hooks/lesson.md) | [labs/03-permissions-and-hooks](../labs/03-permissions-and-hooks) |
-| 4 | Harness II: skills, commands and subagents | – | – |
+| 4 | Harness II: skills, commands and subagents | [modules/04-skills-and-subagents](modules/04-skills-and-subagents/lesson.md) | [labs/04-skills-and-subagents](../labs/04-skills-and-subagents) |
 | 5 | Harness III: MCP | – | – |
 | 6 | Building your own agent | – | – |
 | 7 | AI software development workflows | – | – |
