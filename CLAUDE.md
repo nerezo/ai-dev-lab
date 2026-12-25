@@ -19,7 +19,7 @@ This repo is the source of a course that will be published.
 
 - Packages are `dev.nerezo.lab.<domain>`, where `<domain>` is a short noun for the concept: `ratelimit`, `billing` (not `ratelimiter`, `billingservice`).
 - Inject a `java.time.Clock` through the constructor whenever code needs the time. Never call `System.currentTimeMillis()`, `System.nanoTime()` or `Instant.now()` without a clock. Tests use `Clock.fixed(...)` or a small mutable test clock.
-- Configuration and value objects are `record`s that validate their arguments in the compact constructor.
+- Configuration (limits, windows, capacities) is passed as one `record` that validates in its compact constructor, never as loose constructor parameters. Value objects are records too.
 - Do not add dependencies. Tests use plain JUnit 5 assertions (`org.junit.jupiter.api.Assertions`): no AssertJ, Hamcrest or Mockito.
 - Name test methods `method_condition_expected`, e.g. `tryAcquire_bucketEmpty_returnsFalse`, `constructor_negativeCapacity_throws`.
 - Every public type and public method has Javadoc. A class used from several threads must be thread-safe and say how in its class Javadoc.
