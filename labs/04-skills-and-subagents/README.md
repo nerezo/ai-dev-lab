@@ -61,8 +61,9 @@ A subagent is a separate Claude with its own system prompt, its own tool list an
    its report (one line per finding: file:line, rule, fix).
    ```
    - `tools` has no `Edit`, `Write` or `Bash`: the reviewer can look but not touch. That is enforced by Claude Code, not by the prompt.
-2. In a session, ask: *"Use the convention-reviewer subagent to review labs/04-skills-and-subagents/samples/SlidingWindowCounter.java."* The sample stays in this folder on purpose: under a lab's `src/` it would break the build, and the Stop hook from Lesson 3 would keep the session from ending.
-3. Compare its report with the answer key below, and check in the transcript that it did not try to edit the file.
+2. Run `/agents` and check that `convention-reviewer` is listed. If it is not (for example because `.claude/agents/` did not exist when the session started), start a new session.
+3. In a session, ask: *"Use the convention-reviewer subagent to review labs/04-skills-and-subagents/samples/SlidingWindowCounter.java."* The sample stays in this folder on purpose: under a lab's `src/` it would break the build, and the Stop hook from Lesson 3 would keep the session from ending.
+4. Compare its report with the answer key below, and check in the transcript that it did not try to edit the file.
 
 Answer key (5 findings): package `ratelimiter` instead of `ratelimit`; `System.currentTimeMillis()` instead of an injected `Clock`; public constructor with two loose parameters instead of a config record; no Javadoc on the public type and methods; shared mutable state (`ArrayDeque`) with no thread safety and no statement about it.
 
