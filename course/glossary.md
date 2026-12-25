@@ -11,7 +11,7 @@
 | Harness | Everything around the model: instructions, tools, permissions, hooks, subagents, evaluation. |
 | Headless mode | Running Claude Code non-interactively with `claude -p`, for scripts, CI and repeatable experiments. |
 | Hook | A command that runs automatically at a specific point in the agent's lifecycle (e.g. before a tool call). |
-| Matcher | The part of a hook configuration that selects which events it runs for, usually by tool name (e.g. `Write|Edit`). |
+| Matcher | The part of a hook configuration that selects which events it runs for, usually by tool name (e.g. `Write\|Edit`). |
 | MCP | Model Context Protocol: the standard protocol for connecting external tools and data to agents. |
 | Permission mode | The baseline for tool calls that no permission rule covers: default, acceptEdits, plan, auto, dontAsk or bypassPermissions. |
 | Permission rule | An allow, ask or deny entry for a tool and pattern, such as `Bash(mvn *)` or `Read(./.env)`. Deny is checked first. |
