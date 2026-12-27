@@ -11,11 +11,14 @@
 | Harness | Everything around the model: instructions, tools, permissions, hooks, subagents, evaluation. |
 | Headless mode | Running Claude Code non-interactively with `claude -p`, for scripts, CI and repeatable experiments. |
 | Hook | A command that runs automatically at a specific point in the agent's lifecycle (e.g. before a tool call). |
+| JSON-RPC | A small request/response protocol over JSON: each request has a method, params and an id; each reply has a result or an error with the same id. MCP is built on it. |
 | Matcher | The part of a hook configuration that selects which events it runs for, usually by tool name (e.g. `Write\|Edit`). |
-| MCP | Model Context Protocol: the standard protocol for connecting external tools and data to agents. |
+| MCP | Model Context Protocol: the standard protocol for connecting external tools and data to agents. A server lists tools; the client (Claude Code) calls them. |
 | Permission mode | The baseline for tool calls that no permission rule covers: default, acceptEdits, plan, auto, dontAsk or bypassPermissions. |
 | Permission rule | An allow, ask or deny entry for a tool and pattern, such as `Bash(mvn *)` or `Read(./.env)`. Deny is checked first. |
+| Prompt injection | Instructions hidden in content the agent reads (a web page, an issue, a tool result) that try to make it do something its user did not ask for. |
 | Protected path | A path, such as the project's `.claude/` folder, whose writes Claude Code prompts for even when an allow rule matches. |
 | Skill | A folder with a `SKILL.md` (frontmatter plus instructions) that Claude loads on demand: by `/name` or when a request matches its description. |
+| Stdio transport | An MCP connection where the client starts the server as a local process and exchanges one JSON message per line over its stdin and stdout. |
 | Subagent | A separate agent with its own system prompt, tools and empty context, defined in `.claude/agents/`, that returns only its result to the main session. |
 | Worktree | A second working copy of the same git repository, checked out in another folder (`git worktree add`). |
