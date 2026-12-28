@@ -4,7 +4,8 @@
       "Bash(mvn *)",
       "Bash(git status)",
       "Bash(git diff *)",
-      "Bash(git log *)"
+      "Bash(git log *)",
+      "mcp__lab-status__list_labs"
     ],
     "deny": [
       "Read(./.env)",
