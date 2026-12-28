@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lab-status": {
+      "command": "python3",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/labs/05-mcp/server/lab_status.py"]
+    }
+  }
+}

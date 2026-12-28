@@ -50,14 +50,15 @@ def list_labs(_args):
 
 
 def run_lab_tests(args):
-    # TODO (you): implement this tool. Hints:
-    # 1. Read the lab name from args["lab"]. Reject it unless LAB_NAME matches it and
-    #    labs/<lab>/pom.xml exists: the name comes from the model, so treat it as untrusted input.
-    # 2. Run Maven for that one module, from PROJECT:
-    #      subprocess.run(["mvn", "-q", "-pl", f"labs/{lab}", "test"], cwd=PROJECT,
-    #                     capture_output=True, text=True, timeout=300)
-    # 3. Return "PASS" when the return code is 0, otherwise "FAIL" plus the last ~30 lines of output.
-    raise NotImplementedError("run_lab_tests is not implemented yet")
+    lab = args.get("lab", "")
+    pom = PROJECT / "labs" / lab / "pom.xml"
+    if not LAB_NAME.match(lab) or not pom.exists():
+        raise ValueError(f"not a lab module: {lab!r}")
+
+    r = subprocess.run(["mvn", "-q", "-pl", f"labs/{lab}", "test"], cwd=PROJECT, capture_output=True, text=True, timeout=300)
+    status = "PASS" if r.returncode == 0 else "FAIL"
+    tail = "\n".join((r.stdout + r.stderr).splitlines()[-30:])
+    return f"{status}\n{tail}"
 
 
 HANDLERS = {"list_labs": list_labs, "run_lab_tests": run_lab_tests}
