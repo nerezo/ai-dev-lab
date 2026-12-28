@@ -20,5 +20,8 @@
 | Protected path | A path, such as the project's `.claude/` folder, whose writes Claude Code prompts for even when an allow rule matches. |
 | Skill | A folder with a `SKILL.md` (frontmatter plus instructions) that Claude loads on demand: by `/name` or when a request matches its description. |
 | Stdio transport | An MCP connection where the client starts the server as a local process and exchanges one JSON message per line over its stdin and stdout. |
+| Stop reason | The field in a model reply that says why it stopped: `tool_use` (run tools and call again), `end_turn` (done), `max_tokens` (cut off), `pause_turn` (send it back to continue). |
 | Subagent | A separate agent with its own system prompt, tools and empty context, defined in `.claude/agents/`, that returns only its result to the main session. |
+| Test double | An object that stands in for a real dependency in tests, such as a scripted model that replays prepared replies instead of calling the API. |
+| tool_use block | The part of a model reply that asks your code to run a tool: an id, a tool name and JSON arguments. Your code answers it with a `tool_result` block carrying the same id. |
 | Worktree | A second working copy of the same git repository, checked out in another folder (`git worktree add`). |

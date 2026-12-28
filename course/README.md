@@ -20,7 +20,7 @@ Primary tool: Claude Code. Lab language: Java 21 + Maven.
 | 3 | Harness I: permissions and hooks | [modules/03-permissions-and-hooks](modules/03-permissions-and-hooks/lesson.md) | [labs/03-permissions-and-hooks](../labs/03-permissions-and-hooks) |
 | 4 | Harness II: skills, commands and subagents | [modules/04-skills-and-subagents](modules/04-skills-and-subagents/lesson.md) | [labs/04-skills-and-subagents](../labs/04-skills-and-subagents) |
 | 5 | Harness III: MCP | [modules/05-mcp](modules/05-mcp/lesson.md) | [labs/05-mcp](../labs/05-mcp) |
-| 6 | Building your own agent | – | – |
+| 6 | Building your own agent | [modules/06-own-agent](modules/06-own-agent/lesson.md) | [labs/06-own-agent](../labs/06-own-agent) |
 | 7 | AI software development workflows | – | – |
 | 8 | System design with AI | – | – |
 | 9 | Evals, observability and maintenance | – | – |
