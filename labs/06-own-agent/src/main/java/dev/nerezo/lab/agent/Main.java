@@ -51,7 +51,7 @@ public final class Main {
 
         // Credentials come from the environment: an `ant auth login` profile or ANTHROPIC_API_KEY.
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-        List<AgentTool> tools = List.of(new ListFilesTool(workspace), new ReadFileTool(workspace));
+        List<AgentTool> tools = List.of(new ListFilesTool(workspace), new ReadFileTool(workspace), new SearchFilesTool(workspace));
         Agent agent = new Agent(config, client.messages()::create, tools, askUser, line -> System.err.println("[agent] " + line));
 
         AgentResult result = agent.run(String.join(" ", args));

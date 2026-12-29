@@ -14,9 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 // LAB 6, PART 2: delete the next line, then make these tests pass.
-@Disabled("Lab 6, part 2: remove this line once you start on SearchFilesTool")
 class SearchFilesToolTest {
-
     @TempDir
     Path root;
     SearchFilesTool tool;

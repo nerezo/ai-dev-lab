@@ -2,6 +2,12 @@ package dev.nerezo.lab.agent;
 
 import com.anthropic.core.JsonValue;
 import com.anthropic.models.messages.Tool;
+
+import java.nio.charset.MalformedInputException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.stream.Stream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -52,14 +58,35 @@ public final class SearchFilesTool implements AgentTool {
         if (text.isBlank()) {
             throw new IllegalArgumentException("text must not be blank");
         }
-        // 1. Turn "path" into a folder inside the workspace. ListFilesTool shows how (one line).
-        // 2. Walk the files under it with Files.walk, skipping the same folders ListFilesTool skips.
-        // 3. For each file, read its lines (Files.readAllLines). A file that is not text throws
-        //    MalformedInputException: skip that file, don't fail the whole search.
-        // 4. For each line that contains `text`, add  "<path relative to the root>:<line number>: <line>"
-        //    Line numbers start at 1.
-        // 5. Stop after MAX_MATCHES lines and add "(more matches not shown)".
-        // 6. With no match, return "No matches." The model reads an empty string as "something broke".
-        throw new UnsupportedOperationException("TODO: Lab 6, part 2");
+        Path dir = workspace.resolve(String.valueOf(input.get("path")));
+        List<String> matches = new ArrayList<>();
+        try (Stream<Path> walk = Files.walk(dir)) {
+            List<Path> files = walk.filter(Files::isRegularFile)
+                    .filter(p -> {
+                        String s = workspace.root().relativize(p).toString();
+                        return !s.contains("/target/") && !s.startsWith("target/") && !s.startsWith(".git/");
+                    })
+                    .sorted()
+                    .toList();
+
+            for (Path file : files) {
+                List<String> lines;
+                try {
+                    lines = Files.readAllLines(file);
+                } catch (MalformedInputException e) {
+                    continue; // metin olmayan dosyayı atla
+                }
+                for (int i = 0; i < lines.size(); i++) {
+                    if (lines.get(i).contains(text)) {
+                        if (matches.size() == MAX_MATCHES) {
+                            matches.add("(more matches not shown)");
+                            return String.join("\n", matches);
+                        }
+                        matches.add(workspace.root().relativize(file) + ":" + (i + 1) + ": " + lines.get(i));
+                    }
+                }
+            }
+        }
+        return matches.isEmpty() ? "No matches." : String.join("\n", matches);
     }
 }
