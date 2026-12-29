@@ -1,0 +1,45 @@
+# Lab 7, part 3: copy this file to .github/workflows/claude-review.yml and commit it to main directly
+# (the action only runs a workflow file that is identical to the one on the default branch).
+name: Claude convention review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+    paths: ["labs/**/*.java"]      # only PRs that change Java code cost money
+
+concurrency:                         # a new push cancels the review of the old one
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write           # to post the review comment
+      id-token: write                # the action's GitHub App sign-in needs it
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request against the "Code conventions" section of CLAUDE.md.
+            1. Run `gh pr diff ${{ github.event.pull_request.number }} --name-only` to find the changed files.
+            2. Use the convention-reviewer subagent on the changed .java files under labs/.
+            3. TODO: tell Claude how to report. Ask for ONE comment, posted with
+               `gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`,
+               that contains the subagent's findings table and its Total line.
+            Do not change any file. If no .java file changed, post nothing.
+          claude_args: |
+            --max-turns 15
+            --allowedTools "Read,Grep,Glob,Agent,Write(//tmp/**),Bash(gh pr diff:*),Bash(gh pr comment:*)"
+            --settings '{"disableAllHooks": true}'

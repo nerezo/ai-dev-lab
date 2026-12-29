@@ -4,10 +4,12 @@
 | --- | --- |
 | Agentic loop | The loop in which a model calls a tool, reads the result, and repeats until it reaches its goal. |
 | Auto-memory | Notes Claude writes for itself between sessions, stored per project under `~/.claude/projects/<project>/memory/`. |
+| CI (continuous integration) | A service that builds and tests the shared code on every change, on a fresh machine, so a broken change is seen before it is merged. GitHub Actions is one. |
 | Context engineering | Choosing what text enters the agent's context, at which moment, so it has the facts it needs and little noise. |
 | Context window | The total amount of text (tokens) a model can see at once. |
 | Dynamic context injection | A `` !`command` `` line in a skill that Claude Code runs before Claude reads the skill, replacing the line with the command's output. |
 | Fitness function | A test that checks the structure of the code (naming, dependencies, design rules) rather than its behavior. |
+| GitHub Actions | GitHub's CI service. A workflow file in `.github/workflows/` says when to run (`on:`) and what to run (`jobs:` and `steps:`). |
 | Harness | Everything around the model: instructions, tools, permissions, hooks, subagents, evaluation. |
 | Headless mode | Running Claude Code non-interactively with `claude -p`, for scripts, CI and repeatable experiments. |
 | Hook | A command that runs automatically at a specific point in the agent's lifecycle (e.g. before a tool call). |
@@ -18,6 +20,7 @@
 | Permission rule | An allow, ask or deny entry for a tool and pattern, such as `Bash(mvn *)` or `Read(./.env)`. Deny is checked first. |
 | Prompt injection | Instructions hidden in content the agent reads (a web page, an issue, a tool result) that try to make it do something its user did not ask for. |
 | Protected path | A path, such as the project's `.claude/` folder, whose writes Claude Code prompts for even when an allow rule matches. |
+| Secret | A value such as an API key stored encrypted in the CI service and handed to a job at run time, so it never appears in the repository or in logs. |
 | Skill | A folder with a `SKILL.md` (frontmatter plus instructions) that Claude loads on demand: by `/name` or when a request matches its description. |
 | Stdio transport | An MCP connection where the client starts the server as a local process and exchanges one JSON message per line over its stdin and stdout. |
 | Stop reason | The field in a model reply that says why it stopped: `tool_use` (run tools and call again), `end_turn` (done), `max_tokens` (cut off), `pause_turn` (send it back to continue). |
