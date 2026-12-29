@@ -67,7 +67,7 @@ All commands run from the repository root.
    ```
    You need these imports: `java.nio.charset.MalformedInputException`, `java.nio.file.Files`, `java.nio.file.Path`, `java.util.ArrayList`, `java.util.stream.Stream`.
 4. Rerun step 2 until all five tests pass. Then run the whole build: `mvn -q verify`.
-5. Give the agent the tool. In `Main.java`, add it to the list:
+5. **Give the agent the tool.** Passing tests are not enough: the model only knows the tools in the request. In `Main.java`, add it to the list:
    ```java
    List<AgentTool> tools = List.of(new ListFilesTool(workspace), new ReadFileTool(workspace), new SearchFilesTool(workspace));
    ```
@@ -82,6 +82,7 @@ This part calls the Claude API and costs a few cents per question.
    ```
    ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
    ```
+   If `ant` prints Apache Ant's help, you have the Java build tool of the same name on your `PATH`. Either call the Anthropic CLI by the full path its installer printed, or create an API key in the Console and run `export ANTHROPIC_API_KEY=<KEY>` in the same terminal.
 2. Ask a question about this repository:
    ```
    mvn -q -pl labs/06-own-agent compile exec:java -Dexec.args="Which classes in this repo call System.currentTimeMillis, and which lab is each in?"

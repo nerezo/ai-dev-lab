@@ -17,7 +17,7 @@ tested_with:
   anthropic_java: "3.27.0"
   model: "claude-opus-5-6"
 lab: labs/06-own-agent
-status: draft
+status: review
 ---
 
 # Lesson 6: Building your own agent
@@ -47,6 +47,20 @@ Three facts carry the whole design:
 1. **The model never runs anything.** It only writes a [tool_use block](../../glossary.md): a tool name and JSON arguments. Your code decides whether to run it, runs it, and sends back a `tool_result` with the same id.
 2. **The model has no memory between calls.** Each request carries the full history. That is why the history grows each turn, why long sessions get expensive, and why Claude Code compacts.
 3. **The [stop reason](../../glossary.md) says what happens next.** `tool_use` means "run these and call me again". `end_turn` means "I'm done". `max_tokens` means the reply was cut off. `pause_turn` means "send it back unchanged and I'll go on".
+
+### When and where a tool runs
+
+A common surprise: the model does not filter anything up front, and it does not see your code. Follow one question through the lab agent:
+
+| Step | Where | What happens |
+| --- | --- | --- |
+| 1 | Your program | Sends the task, the system prompt and the tool **definitions** (name, description, schema). No file content, no code. |
+| 2 | Model | Reads the descriptions and decides: "`search_files` for `currentTimeMillis` will find this fastest." It replies with a `tool_use` block and stops (`stop_reason: tool_use`). |
+| 3 | Your program | Looks up `search_files` in its map, checks the path, runs the Java method **on your machine**, and gets text back. |
+| 4 | Your program | Sends the whole history again, plus a `tool_result` with that text. |
+| 5 | Model | Reads the result for the first time. Either asks for another tool (back to step 3) or writes the answer (`end_turn`). |
+
+So the tool is your code, running in your process, with your file access. The model only ever sees two things about it: its definition before the call, and its result after. That is why a vague description makes the model pick the wrong tool, and why a tool that is never in the list cannot be used, however good its code is.
 
 ### Where a harness adds value
 
@@ -83,7 +97,7 @@ A model call is slow, costs money and gives a different answer each time. The lo
 The lab is in [labs/06-own-agent](../../../labs/06-own-agent/README.md):
 
 1. Read `Agent.java` and run the tests. Change one line, watch a test fail, change it back.
-2. Finish `SearchFilesTool` until its tests pass.
+2. Finish `SearchFilesTool` until its tests pass, then **register it in `Main`**: a tool the agent does not offer to the model does not exist for the model.
 3. Sign in, run the agent on a real question, and read its log.
 4. Bonus: add a tool that changes something and see the approval prompt.
 
@@ -93,6 +107,17 @@ The lab is in [labs/06-own-agent](../../../labs/06-own-agent/README.md):
 - A live run prints one `[agent] turn N` line per model call and ends with `stop_reason=end_turn`.
 - For the question in part 3, the log shows `search_files` calls and the answer names real files.
 
+### Example results
+
+One run of the part 3 question ("Which classes in this repo call `System.currentTimeMillis`, and which lab is each in?"), same answer both times:
+
+| Tools offered | Turns | Input tokens per turn | Input tokens total |
+| --- | --- | --- | --- |
+| `list_files`, `read_file` | 4 | 564 / 2,630 / 18,119 / 20,057 | 41,370 |
+| plus `search_files` | 3 | 728 / 3,815 / 5,174 | 9,717 |
+
+Without search the model listed the files and read them, and every file it read stayed in the history and was sent again on each later turn: input tokens grow with everything read so far. One well-made tool cut input tokens by more than three quarters. The whole lab cost about $0.20 in API credit.
+
 ## Common mistakes
 
 - **Adding only the text of the reply to the history.** The next request then has a `tool_result` without its `tool_use`, and the API rejects it. Add the whole reply.
@@ -100,6 +125,7 @@ The lab is in [labs/06-own-agent](../../../labs/06-own-agent/README.md):
 - **Dropping a failed call.** Every `tool_use` needs a `tool_result`. A failure is a result with `is_error: true` and a message the model can act on.
 - **No turn limit.** A model that keeps asking for tools runs up your bill. The limit is cheap insurance, like the Stop hook's counter in Lesson 3.
 - **Trusting tool input.** Validate paths and arguments in the tool, not in the prompt.
+- **Writing a tool and not registering it.** The tests pass, the agent never uses it. The model only knows the tools in the request.
 
 ## Summary
 

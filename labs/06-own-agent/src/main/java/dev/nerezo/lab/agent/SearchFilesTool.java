@@ -15,8 +15,7 @@ import java.util.Map;
 /**
  * Finds the lines that contain a piece of text, in the files under a folder of the workspace.
  *
- * <p>LAB 6, PART 2: finish {@link #run(Map)}. The definition is done; {@code SearchFilesToolTest} tells you
- * when the tool works.
+ * <p>Lines are read as UTF-8; files that are not text are skipped. At most 100 matches are returned.
  */
 public final class SearchFilesTool implements AgentTool {
 
@@ -74,7 +73,7 @@ public final class SearchFilesTool implements AgentTool {
                 try {
                     lines = Files.readAllLines(file);
                 } catch (MalformedInputException e) {
-                    continue; // metin olmayan dosyayı atla
+                    continue; // not a text file: skip it
                 }
                 for (int i = 0; i < lines.size(); i++) {
                     if (lines.get(i).contains(text)) {
