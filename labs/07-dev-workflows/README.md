@@ -56,11 +56,12 @@ All commands run from the repository root. You need the GitHub CLI (`gh`) signed
    gh pr create --fill
    ```
 2. Wait for the check. It turns red. Open **Details** and find the failing test: `ConventionsTest.publicConstructors_twoOrMoreNonClockParams_bundledIntoRecord`.
-3. Answer in your notes: which of the three broken rules did CI catch, and which did it miss? Why did your hooks from Lesson 3 not stop this file?
+3. Answer in your notes: which of the broken rules did CI catch, and which did it miss? Why did your hooks from Lesson 3 not stop this file?
+4. If you skip part 3, see what a reader finds instead: in a Claude Code session, ask *"Use the convention-reviewer subagent to review labs/02-context-engineering/src/main/java/dev/nerezo/lab/demo/Stopwatch.java"* and compare its findings with CI's.
 
 Keep this PR open; part 3 uses it.
 
-## Part 3: Claude as a reviewer in CI
+## Part 3 (optional): Claude as a reviewer in CI
 
 The test catches one rule. The other two are rules a test cannot easily check but a reader can. Here Claude Code runs on the GitHub machine, reads the PR and posts a review, using the `convention-reviewer` subagent from Lesson 4.
 
