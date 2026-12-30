@@ -19,6 +19,7 @@
     <!-- Lab modules go here -->
     <module>labs/02-context-engineering</module>
     <module>labs/06-own-agent</module>
+    <module>labs/08-system-design</module>
   </modules>
 
   <dependencyManagement>

@@ -2,8 +2,10 @@
 
 | Term | Meaning |
 | --- | --- |
+| ADR (architecture decision record) | A short document that records one design decision: its context, the options considered, the decision, and what it gives up. Kept in the repository next to the code. |
 | Agentic loop | The loop in which a model calls a tool, reads the result, and repeats until it reaches its goal. |
 | Auto-memory | Notes Claude writes for itself between sessions, stored per project under `~/.claude/projects/<project>/memory/`. |
+| Back-of-the-envelope estimate | A quick calculation with round numbers (requests per second, bytes per item) to check whether a design is in the right order of magnitude. |
 | CI (continuous integration) | A service that builds and tests the shared code on every change, on a fresh machine, so a broken change is seen before it is merged. GitHub Actions is one. |
 | Context engineering | Choosing what text enters the agent's context, at which moment, so it has the facts it needs and little noise. |
 | Context window | The total amount of text (tokens) a model can see at once. |
@@ -18,6 +20,7 @@
 | MCP | Model Context Protocol: the standard protocol for connecting external tools and data to agents. A server lists tools; the client (Claude Code) calls them. |
 | Permission mode | The baseline for tool calls that no permission rule covers: default, acceptEdits, plan, auto, dontAsk or bypassPermissions. |
 | Permission rule | An allow, ask or deny entry for a tool and pattern, such as `Bash(mvn *)` or `Read(./.env)`. Deny is checked first. |
+| Port and adapter | A design split in which the core logic depends on an interface (the port) and each technology, such as a database, is a separate class that implements it (an adapter). |
 | Prompt injection | Instructions hidden in content the agent reads (a web page, an issue, a tool result) that try to make it do something its user did not ask for. |
 | Protected path | A path, such as the project's `.claude/` folder, whose writes Claude Code prompts for even when an allow rule matches. |
 | Secret | A value such as an API key stored encrypted in the CI service and handed to a job at run time, so it never appears in the repository or in logs. |
@@ -25,6 +28,7 @@
 | Stdio transport | An MCP connection where the client starts the server as a local process and exchanges one JSON message per line over its stdin and stdout. |
 | Stop reason | The field in a model reply that says why it stopped: `tool_use` (run tools and call again), `end_turn` (done), `max_tokens` (cut off), `pause_turn` (send it back to continue). |
 | Subagent | A separate agent with its own system prompt, tools and empty context, defined in `.claude/agents/`, that returns only its result to the main session. |
+| Sycophancy | A model's tendency to agree with the user's stated opinion, even when it had good reasons to disagree. |
 | Test double | An object that stands in for a real dependency in tests, such as a scripted model that replays prepared replies instead of calling the API. |
 | tool_use block | The part of a model reply that asks your code to run a tool: an id, a tool name and JSON arguments. Your code answers it with a `tool_result` block carrying the same id. |
 | Worktree | A second working copy of the same git repository, checked out in another folder (`git worktree add`). |
