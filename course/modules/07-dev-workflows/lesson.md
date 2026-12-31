@@ -15,7 +15,7 @@ tested_with:
   java: "21"
   claude_code_action: "v1"
 lab: labs/07-dev-workflows
-status: draft
+status: review
 ---
 
 # Lesson 7: AI development workflows and CI
@@ -76,13 +76,29 @@ The lab is in [labs/07-dev-workflows](../../../labs/07-dev-workflows/README.md):
 
 1. Add a CI workflow that runs `mvn -B -q verify` on every pull request.
 2. Open a PR with a class that breaks three conventions and watch CI turn red.
-3. Add a Claude review workflow and let it comment on the same PR.
+3. Optional (costs a few cents per run): add a Claude review workflow and let it comment on the same PR. Without it, run the `convention-reviewer` subagent locally on the same file to see what a reader finds.
 
 ## Verify
 
 - A PR that changes nothing in Java shows a green **CI / build** check.
 - The Stopwatch PR shows a red **CI / build** check, failing in `ConventionsTest`.
-- The Stopwatch PR has one comment from the review workflow that lists the system-clock call and the missing Javadoc.
+- With part 3: the Stopwatch PR has one comment from the review workflow that lists the system-clock call and the missing Javadoc.
+
+### Example results
+
+On the Stopwatch PR, the CI build went red on 1 problem: the two loose constructor parameters (`ConventionsTest`). A local `convention-reviewer` run on the same file found 4: the package name (`demo` names no concept), the system-clock calls, the loose parameters, and the missing Javadoc. The Stop hook from Lesson 3 also reported the red build in that local session.
+
+### Moving a rule from "review" to "CI"
+
+When a reviewer keeps finding the same kind of problem, ask whether a program could decide it. If yes, it can move into CI and become certain:
+
+| Rule | How CI could check it |
+| --- | --- |
+| No system clock | A fitness test that scans the classes for `System.currentTimeMillis`, `System.nanoTime` and `Instant.now()` calls, like `ConventionsTest` does for constructors |
+| Javadoc on public API | Compile with `-Xdoclint:missing` and `-Werror` (maven-compiler-plugin `compilerArgs`) so missing Javadoc fails the build |
+| Package names describe a concept | Hard for a program: keep it in review |
+
+Each move costs a little build time and some false alarms to handle. Make it for rules that matter and come up often; leave rare or judgement rules to review.
 
 ## Common mistakes
 
