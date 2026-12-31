@@ -49,10 +49,9 @@ class ArchitectureTest {
     // LAB 8, PART 3: delete the @Disabled line and write this rule.
     // Decision: core/ gets the time only from the injected Clock, so tests can control it and every
     // instance computes windows the same way. Which three calls should never appear in core/?
-    @Disabled("Lab 8, part 3")
     @Test
     void core_systemClock_neverRead() throws IOException {
-        assertEquals(List.of(), filesContaining(sourcesOf("core") /* , TODO: the three calls */),
+        assertEquals(List.of(), filesContaining(sourcesOf("core"), "System.currentTimeMillis()", "System.nanoTime()", "Instant.now()"),
                 "core/ must read the time from the injected Clock only");
     }
 }

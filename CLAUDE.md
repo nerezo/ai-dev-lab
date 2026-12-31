@@ -26,7 +26,7 @@ This repo is the source of a course that will be published.
 
 ## Workflow
 
-- Before you report a task as done, run `mvn -q verify` and make sure it passes.
+- Before you report a task as done, run `mvn -q -B verify` and make sure it passes.
 - Keep your changes inside the module you were asked to work on.
 
 <!-- Intentionally short. We will measure and improve it in Module 2 (context engineering). -->
