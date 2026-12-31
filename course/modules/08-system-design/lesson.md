@@ -14,7 +14,7 @@ tested_with:
   claude_code: "2.1.228"
   java: "21"
 lab: labs/08-system-design
-status: draft
+status: review
 ---
 
 # Lesson 8: System design with AI
@@ -66,12 +66,33 @@ The lab is in [labs/08-system-design](../../../labs/08-system-design/README.md):
 - Your estimate for store operations per second and counter memory is in the ADR, with the arithmetic.
 - `mvn -q verify` passes with `core_systemClock_neverRead` enabled, and fails when `core/` calls `System.currentTimeMillis()`.
 
+## Example results
+
+From the first run of this lab (Claude Code, plan mode, Opus):
+
+| Step | What happened |
+| --- | --- |
+| Estimates | Learner: 2,000 store ops/s, 167/s per instance, 500 KB. Claude: the same ops/s, but ~2 MB, because the limiter keeps two windows per key (expiry is 2x the window). Same order of magnitude, same conclusion: memory is not the constraint. |
+| Options | Three real options after one fix: the first draft listed "Redis" and "Redis with a replica" as two options. A replica is how you run an option, not a different design. |
+| Agreement-bias test | Invalid: the learner said "option C", Claude read its own option 3, which was the learner's option B. Both answers argued about the wrong option. |
+| Reviewer | "Rework needed" on option B: two blockers (quota rounding gives 108 > 105; no read-back, so syncing counts limits nothing), four majors, two minors. |
+| Decision | Changed from B to C (shared counters in PostgreSQL, local fallback at floor(100/instances)), with a load test for R2 as a condition before rollout. |
+| Fitness function | Green, then red with the file name when `core/` called `System.currentTimeMillis()`. |
+
+What to take from it:
+
+- **Name options, don't number them.** Labels drift between your ADR and the model's own list. Write "shared counters in PostgreSQL", not "C".
+- **The critic changed the decision.** The author (and the authoring session) saw B as "very close" on R1; a fresh reviewer showed it was an unfinished design.
+- **A finding is an input.** Some findings applied to every option (the fixed-window boundary burst, clock skew). Those go into the ADR as known limits, not as reasons to switch.
+- **"Accepted" can carry a condition.** R2 for option C is still an estimate; the ADR says which test turns it into a fact.
+
 ## Common mistakes
 
 - **Asking "what's the best architecture for X?"** You get the average answer. Give requirements and ask for options.
 - **Copying the model's numbers into the ADR.** Redo them. Wrong units (per second vs per minute) are the most common error.
 - **Stating your preference first.** Ask for options before you say which one you like, or the model tends to argue for yours.
 - **Reviewing in the same session.** The author's context hides the author's blind spots. Use a subagent or a new session.
+- **Referring to options by letter in a long session.** The model's list and yours drift apart; use the option's name.
 - **Leaving decisions in prose only.** If a test can check it, write the test.
 
 ## Summary
