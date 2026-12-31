@@ -22,7 +22,7 @@ Primary tool: Claude Code. Lab language: Java 21 + Maven.
 | 5 | Harness III: MCP | [modules/05-mcp](modules/05-mcp/lesson.md) | [labs/05-mcp](../labs/05-mcp) |
 | 6 | Building your own agent | [modules/06-own-agent](modules/06-own-agent/lesson.md) | [labs/06-own-agent](../labs/06-own-agent) |
 | 7 | AI software development workflows | [modules/07-dev-workflows](modules/07-dev-workflows/lesson.md) | [labs/07-dev-workflows](../labs/07-dev-workflows) |
-| 8 | System design with AI | – | – |
+| 8 | System design with AI | [modules/08-system-design](modules/08-system-design/lesson.md) | [labs/08-system-design](../labs/08-system-design) |
 | 9 | Evals, observability and maintenance | – | – |
 | – | Capstone project | – | – |
 
