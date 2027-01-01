@@ -73,18 +73,20 @@ def rule_no_dependencies(files, commands):
     return not any(re.search(r"import\s+(static\s+)?(org\.assertj|org\.hamcrest|org\.mockito)", l) for l in tests)
 
 
+NAME = re.compile(r"^[a-z][A-Za-z0-9]*_[A-Za-z0-9]+_[A-Za-z0-9]+$")
 def rule_test_names(files, commands):
     """5. Test methods are named method_condition_expected."""
-    # LAB 9, PART 1: write this rule.
-    # Look at the added lines of every test file (java(files, "test")). A test method is the
-    # first method declaration after a line that is "@Test" (after strip()), for example:
-    #     @Test
-    #     void tryAcquire_bucketEmpty_returnsFalse() {
-    # Return True only if there is at least one test method and EVERY name matches
-    # three lowerCamelCase parts joined by underscores. Hints:
-    #   NAME = re.compile(r"^[a-z][A-Za-z0-9]*_...$")        # finish the pattern
-    #   declaration = re.search(r"void\s+(\w+)\s*\(", line)  # the name is group(1)
-    raise NotImplementedError("Lab 9, part 1: rule 5")
+    names = []
+    for lines in java(files, "test").values():
+        after_test = False
+        for line in lines:
+            if "@Test" in line:
+                after_test = True
+            declaration = re.search(r"void\s+(\w+)\s*\(", line)
+            if after_test and declaration:
+                names.append(declaration.group(1))
+                after_test = False
+    return bool(names) and all(NAME.match(name) for name in names)
 
 
 def rule_javadoc(files, commands):
