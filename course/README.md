@@ -23,7 +23,7 @@ Primary tool: Claude Code. Lab language: Java 21 + Maven.
 | 6 | Building your own agent | [modules/06-own-agent](modules/06-own-agent/lesson.md) | [labs/06-own-agent](../labs/06-own-agent) |
 | 7 | AI software development workflows | [modules/07-dev-workflows](modules/07-dev-workflows/lesson.md) | [labs/07-dev-workflows](../labs/07-dev-workflows) |
 | 8 | System design with AI | [modules/08-system-design](modules/08-system-design/lesson.md) | [labs/08-system-design](../labs/08-system-design) |
-| 9 | Evals, observability and maintenance | – | – |
+| 9 | Evals, observability and maintenance | [modules/09-evals](modules/09-evals/lesson.md) | [labs/09-evals](../labs/09-evals) |
 | – | Capstone project | – | – |
 
 ## Folder layout
