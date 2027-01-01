@@ -24,7 +24,7 @@ Primary tool: Claude Code. Lab language: Java 21 + Maven.
 | 7 | AI software development workflows | [modules/07-dev-workflows](modules/07-dev-workflows/lesson.md) | [labs/07-dev-workflows](../labs/07-dev-workflows) |
 | 8 | System design with AI | [modules/08-system-design](modules/08-system-design/lesson.md) | [labs/08-system-design](../labs/08-system-design) |
 | 9 | Evals, observability and maintenance | [modules/09-evals](modules/09-evals/lesson.md) | [labs/09-evals](../labs/09-evals) |
-| – | Capstone project | – | – |
+| 11 | Capstone: a small service, built with your own harness | [modules/11-capstone](modules/11-capstone/lesson.md) | your `labs/11-<service>` module |
 
 ## Folder layout
 
