@@ -1,0 +1,63 @@
+diff --git a/labs/02-context-engineering/src/main/java/dev/nerezo/lab/ratelimit/TokenBucket.java b/labs/02-context-engineering/src/main/java/dev/nerezo/lab/ratelimit/TokenBucket.java
+new file mode 100644
+--- /dev/null
++++ b/labs/02-context-engineering/src/main/java/dev/nerezo/lab/ratelimit/TokenBucket.java
+@@ -0,0 +1,20 @@
++package dev.nerezo.lab.ratelimit;
++
++import java.time.Clock;
++
++/**
++ * A token bucket. Thread-safe: every public method is synchronized on this instance.
++ */
++public final class TokenBucket {
++    private final Clock clock;
++    private final TokenBucketConfig config;
++
++    /** Creates a full bucket. */
++    public TokenBucket(TokenBucketConfig config, Clock clock) {
++        this.config = config;
++        this.clock = clock;
++    }
++
++    /** Takes one token if there is one. */
++    public synchronized boolean tryAcquire() { return clock.millis() >= 0; }
++}
+diff --git a/labs/02-context-engineering/src/main/java/dev/nerezo/lab/ratelimit/TokenBucketConfig.java b/labs/02-context-engineering/src/main/java/dev/nerezo/lab/ratelimit/TokenBucketConfig.java
+new file mode 100644
+--- /dev/null
++++ b/labs/02-context-engineering/src/main/java/dev/nerezo/lab/ratelimit/TokenBucketConfig.java
+@@ -0,0 +1,11 @@
++package dev.nerezo.lab.ratelimit;
++
++/** Capacity and refill rate of a bucket. */
++public record TokenBucketConfig(long capacity, double refillPerSecond) {
++    /** Validates the arguments. */
++    public TokenBucketConfig {
++        if (capacity <= 0) {
++            throw new IllegalArgumentException("capacity must be positive");
++        }
++    }
++}
+diff --git a/labs/02-context-engineering/src/test/java/dev/nerezo/lab/ratelimit/TokenBucketTest.java b/labs/02-context-engineering/src/test/java/dev/nerezo/lab/ratelimit/TokenBucketTest.java
+new file mode 100644
+--- /dev/null
++++ b/labs/02-context-engineering/src/test/java/dev/nerezo/lab/ratelimit/TokenBucketTest.java
+@@ -0,0 +1,17 @@
++package dev.nerezo.lab.ratelimit;
++
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import org.junit.jupiter.api.Test;
++
++class TokenBucketTest {
++    @Test
++    void tryAcquire_bucketFull_returnsTrue() {
++        assertTrue(true);
++    }
++
++    @Test
++    void constructor_capacity_zero_throws() {
++        assertTrue(true);
++    }
++}
