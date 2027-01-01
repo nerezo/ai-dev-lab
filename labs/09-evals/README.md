@@ -78,6 +78,9 @@ first if you want to use your plan.
 
 ## Part 4: the maintenance checklist
 
-1. Fill in the TODOs in `MAINTENANCE.md`.
-2. Add your baseline from part 2 to its "Baselines" table.
-3. Commit `grade.py` and `MAINTENANCE.md` and open a PR.
+`labs/09-evals/MAINTENANCE.md` is the routine a team follows so the harness does not rot: for each kind of change, which check to re-run and what result counts as a pass; a short monthly check; and a table of baselines to compare with. Fill it in from what you measured in parts 2 and 3.
+
+1. In `labs/09-evals/MAINTENANCE.md`, "When something changes": fill in one row at a time. For each row, ask: if this changed tomorrow, which command would tell me whether the harness still works, and which number would I compare? The `CLAUDE.md edited` row is filled in as an example.
+2. In the same file, "Once a month": replace each TODO with what you would actually do, using your trace from part 3 (for example, which `CLAUDE.md` lines have no test or hook behind them).
+3. Add your baseline from part 2 as a row in "Baselines", and delete the example TODO row.
+4. Commit both files you changed in this lab, `labs/09-evals/grade.py` and `labs/09-evals/MAINTENANCE.md`, and open a PR.

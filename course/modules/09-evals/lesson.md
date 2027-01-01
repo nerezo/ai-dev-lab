@@ -14,7 +14,7 @@ tested_with:
   claude_code: "2.1.228"
   java: "21"
 lab: labs/09-evals
-status: draft
+status: review
 ---
 
 # Lesson 9: Evals, observability and maintenance
@@ -90,12 +90,30 @@ The lab is in [labs/09-evals](../../../labs/09-evals/README.md):
 - `report.py baseline no-record` shows both evals side by side, and you can say which rule the regression moved, if any.
 - `MAINTENANCE.md` has no TODOs left and one baseline row.
 
+## Example results
+
+From the first run of this lab (Claude Code 2.1.228, Sonnet 5, 3 runs per eval):
+
+| Eval | Mean score | Lowest | Weak rule | Mean turns | Mean cost (USD) |
+| --- | --- | --- | --- | --- | --- |
+| `baseline` (harness on `main`) | 7.7 | 7 | test_names 2/3 | 24 (16-29) | 0.69 (0.44-0.85) |
+| `no-record` (record rule deleted from `CLAUDE.md`) | 7.7 | 7 | test_names 2/3 | 23 | 0.58 |
+
+What the runs showed:
+
+- **The grader was stricter than the human.** Re-grading the Lesson 2 runs, it scored one run 7 that had been scored 8 by hand: one test name had two parts instead of three.
+- **One rule is unreliable, and it is the one nothing enforces.** Test names passed 2 of 3 times in both evals. No test or hook checks them; only `CLAUDE.md` asks for them.
+- **The "regression" was not one.** Deleting the record rule from `CLAUDE.md` changed nothing, because `ConventionsTest` and the PostToolUse hook still enforce it. The eval did its job: it showed that this line buys nothing measurable.
+- **Variance is large.** The same harness took 16 to 29 turns and $0.44 to $0.85. The $0.11 difference between the two evals is inside that range, so it is not a result.
+- **The trace explained the spread.** The 29-turn run explored other labs for examples and had 8 permission denials; the 16-turn run went straight to the task and had 3. Two denials repeated in every run: removing `.gitkeep` files and `mvn ...; echo "EXIT:$?"` (a second command after `;` is not covered by `Bash(mvn *)`). Those are harness bugs, and the homework.
+
 ## Common mistakes
 
 - **Trusting one run.** Variance between runs of the same harness is often larger than the effect you are looking for.
 - **Looking only at the score.** Other guards (a test, a hook) can keep the score up while turns and cost go up. The eval still caught something: read all of the table.
 - **Measuring uncommitted changes.** The runs use the committed state; an edit you did not commit is not in the eval.
 - **An untested grader.** A grader bug looks exactly like an agent bug. Give the grader known inputs first.
+- **Calling noise a result.** Compare a difference with the spread inside one eval before you believe it.
 - **Grading what the model wrote about its work.** Grade the diff and the commands, not the final message: "All tests pass" is a claim, `mvn verify` is evidence.
 
 ## Summary
